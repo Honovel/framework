@@ -7,6 +7,9 @@ export default defineConfig({
   base: docsBase,
   cleanUrls: !githubPages,
   lastUpdated: true,
+  sitemap: {
+    hostname: 'https://honovel.github.io/framework/',
+  },
   srcExclude: ['publishing.md', 'public/**/*.md'],
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: assetPath('honovel-icon.png') }],
