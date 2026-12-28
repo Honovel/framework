@@ -444,9 +444,10 @@ function exceptionAnalyzer({ ts, checker, providers, providerBindings, fail, err
       if (method) return method
     }
 
+    // Calls on `any` values and `import()` resolve to a signature without a declaration.
     const signature = checker.getResolvedSignature(call)
     const declaration = signature?.declaration
-    if ((ts.isMethodDeclaration(declaration) || ts.isFunctionDeclaration(declaration)) && declaration.body) {
+    if (declaration && (ts.isMethodDeclaration(declaration) || ts.isFunctionDeclaration(declaration)) && declaration.body) {
       return declaration
     }
     return undefined

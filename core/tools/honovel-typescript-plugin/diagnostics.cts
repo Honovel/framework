@@ -290,6 +290,48 @@ function classExtendsClass(ts, classDeclaration, contractDeclaration, checker, s
   return false
 }
 
+const cloudflareEntrypointNames = new Set(['DurableObject', 'WorkerEntrypoint', 'WorkflowEntrypoint'])
+
+const cloudflareEntrypointsByChecker = new WeakMap<object, Set<ts.Symbol>>()
+
+function cloudflareEntrypoints(ts, checker) {
+  const cached = cloudflareEntrypointsByChecker.get(checker)
+  if (cached) return cached
+
+  const workers = checker.getAmbientModules().find((module) => module.name === '"cloudflare:workers"')
+  const entrypoints = new Set<ts.Symbol>(
+    (workers ? checker.getExportsOfModule(workers) : [])
+      .filter((symbol) => cloudflareEntrypointNames.has(symbol.name))
+      .map((symbol) => resolveSymbol(ts, symbol, checker)),
+  )
+  cloudflareEntrypointsByChecker.set(checker, entrypoints)
+  return entrypoints
+}
+
+/**
+ * The Workers runtime constructs these classes itself, so they are never DI providers.
+ * Matches the declarations exported by `cloudflare:workers`, not just their names.
+ */
+function extendsCloudflareEntrypoint(ts, classDeclaration, checker) {
+  const entrypoints = cloudflareEntrypoints(ts, checker)
+  if (!entrypoints.size || !classDeclaration.name) return false
+
+  const seen = new Set()
+  function inheritsEntrypoint(type) {
+    if (type.isIntersection()) return type.types.some(inheritsEntrypoint)
+    const symbol = type.getSymbol()
+    if (!symbol || seen.has(symbol)) return false
+    seen.add(symbol)
+    if (entrypoints.has(symbol)) return true
+    if (!(symbol.flags & ts.SymbolFlags.Class)) return false
+    // Base types also cover aliased bases and mixins, which have no class name to follow.
+    return checker.getBaseTypes(checker.getDeclaredTypeOfSymbol(symbol)).some(inheritsEntrypoint)
+  }
+
+  const symbol = checker.getSymbolAtLocation(classDeclaration.name)
+  return !!symbol && checker.getBaseTypes(checker.getDeclaredTypeOfSymbol(symbol)).some(inheritsEntrypoint)
+}
+
 function classExtendsBaseMiddleware(ts, classDeclaration, checker, seen = new Set()) {
   if (seen.has(classDeclaration)) return false
   seen.add(classDeclaration)
@@ -502,6 +544,7 @@ function injectableClasses(ts, program) {
       if (extendsController(ts, statement, program.getTypeChecker())) continue
       if (classExtendsBaseMiddleware(ts, statement, program.getTypeChecker())) continue
       if (classExtendsFormRequest(ts, statement, program.getTypeChecker())) continue
+      if (extendsCloudflareEntrypoint(ts, statement, program.getTypeChecker())) continue
       if (listenerPayloads.has(statement)) continue
       classes.push(statement)
     }
@@ -1404,6 +1447,7 @@ function collectHonovelDiagnostics(ts, program, sourceFile) {
 
 export = {
   collectHonovelDiagnostics,
+  extendsCloudflareEntrypoint,
   formRequestUsesQueryPrefix,
   formRequestQueryDecoding,
 }

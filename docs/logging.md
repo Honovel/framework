@@ -15,7 +15,7 @@ app.use('*', requestContext())
 export default app
 ```
 
-Every response receives `X-Request-Id`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`. The request ID is also stored in the Hono context.
+Every response receives `X-Request-Id`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: no-referrer`. The request ID is also stored in the Hono context. A `101` WebSocket upgrade, such as one returned by a [Durable Object](/durable-objects), passes through unchanged and without these headers.
 
 ```ts
 app.use('*', requestContext({

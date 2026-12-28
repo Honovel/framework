@@ -306,9 +306,11 @@ function resolveErrorDetails(
 
 function finalizeErrorResponse(
   context: AnyContext,
-  response: Response,
+  rendered: Response,
   details: ErrorDetails,
 ): Response {
+  // A renderer may return Response.redirect() or a fetched response, whose headers are immutable.
+  const response = new Response(rendered.body, rendered)
   const headerName = context.get('requestIdHeader') as string | undefined ?? 'X-Request-Id'
   const securityHeaders = context.get('securityHeaders') as Record<string, string> | undefined
 

@@ -1,6 +1,6 @@
 # Dependency Injection
 
-Honovel provides constructor dependency injection without an `@Injectable()` decorator. Named-exported concrete classes are injectable by default.
+Honovel provides constructor dependency injection without an `@Injectable()` decorator. Named-exported concrete classes are injectable by default. Classes that the Workers runtime creates itself, such as [Durable Objects](/durable-objects), are not.
 
 ## Injecting a service
 

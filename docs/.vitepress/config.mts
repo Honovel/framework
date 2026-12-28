@@ -56,6 +56,7 @@ export default defineConfig({
           { text: 'Locks', link: '/locks' },
           { text: 'Events & Queues', link: '/events-queues' },
           { text: 'Cron Jobs', link: '/cron' },
+          { text: 'Durable Objects', link: '/durable-objects' },
         ],
       },
       {

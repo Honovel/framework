@@ -72,14 +72,19 @@ export function requestContext(options: RequestContextOptions = {}): MiddlewareH
       throw error
     }
 
-    const response = context.res
-    for (const [name, value] of Object.entries(securityHeaders)) {
-      response.headers.set(name, value)
+    const { status } = context.res
+    // A WebSocket upgrade must reach the client exactly as it was created.
+    if (status !== 101) {
+      // Responses from fetch() or a Durable Object have immutable headers.
+      // context.header() writes to a mutable copy of a finished response.
+      for (const [name, value] of Object.entries(securityHeaders)) {
+        context.header(name, value)
+      }
+      context.header(headerName, requestId)
     }
-    response.headers.set(headerName, requestId)
 
-    if (log) logRejectedRequest(context, requestId, startedAt, response.status)
+    if (log) logRejectedRequest(context, requestId, startedAt, status)
 
-    return response
+    return context.res
   }
 }

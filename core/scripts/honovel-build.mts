@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import { createOpenApiDocument } from '../compiler/openapi.mjs'
 
 const require = createRequire(import.meta.url)
-const { collectHonovelDiagnostics, formRequestUsesQueryPrefix, formRequestQueryDecoding } = require('../tools/honovel-typescript-plugin/diagnostics.cjs')
+const { collectHonovelDiagnostics, extendsCloudflareEntrypoint, formRequestUsesQueryPrefix, formRequestQueryDecoding } = require('../tools/honovel-typescript-plugin/diagnostics.cjs')
 
 const projectRoot = process.cwd()
 const coreRoot = fileURLToPath(new URL('../', import.meta.url))
@@ -1596,6 +1596,7 @@ function analyzeRoutes(program) {
       if (extendsController(statement, checker)) continue
       if (classExtendsBaseMiddleware(statement, checker)) continue
       if (classExtendsFormRequest(statement, checker)) continue
+      if (extendsCloudflareEntrypoint(ts, statement, checker)) continue
       if (listenerPayloadDeclarations.has(statement)) continue
       if (!statement.name || !hasModifier(statement, ts.SyntaxKind.ExportKeyword) || hasModifier(statement, ts.SyntaxKind.DefaultKeyword)) continue
 

@@ -33,6 +33,19 @@ class TestController {
     return this.service.get()
   }
 }
+class UntypedCallController {
+  connect(env: any) {
+    const rooms = env.ROOMS
+    return rooms.get(rooms.idFromName('lobby')).fetch()
+  }
+  guarded(env: any) {
+    env.notify()
+    return this.missing()
+  }
+  private missing(): never {
+    throw new NotFoundException()
+  }
+}
 type ApiError = { error: { code: 'NOT_FOUND' | 'INTERNAL_ERROR'; message: string; requestId: string } }
 `
 const options = {
@@ -130,6 +143,32 @@ assert.deepEqual(document.paths['/users/{id}'].get.responses['404'].content['app
   },
   required: ['error'],
 }, 'Custom error response types should be used for inferred exception responses.')
+
+// Calls on `any` values, such as a Durable Object stub from `this.context.env`,
+// resolve to a signature without a declaration.
+const untypedHandlers = classes.get('UntypedCallController')
+assert.ok(untypedHandlers)
+const untypedDocument = createOpenApiDocument({
+  ts,
+  checker,
+  routes: untypedHandlers.members.filter(ts.isMethodDeclaration).map((method) => ({
+    method: 'get',
+    path: `/${method.name.getText()}`,
+    controllerName: 'UntypedCallController',
+    controllerDeclaration: untypedHandlers,
+    handlerName: method.name.getText(),
+    handlerDeclaration: method,
+    middleware: [],
+    bindings: [],
+  })),
+  providers: [],
+  providerBindings: [],
+  errorResponseType,
+  projectRoot: '/',
+  fail: (message) => { throw new Error(message) },
+})
+assert.ok(untypedDocument.paths['/connect'].get.responses['200'])
+assert.ok(untypedDocument.paths['/guarded'].get.responses['404'], 'Exception analysis must continue after an untyped call.')
 
 const app = new Hono()
 registerOpenApiRoutes(app, document, {

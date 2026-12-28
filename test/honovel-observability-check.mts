@@ -166,4 +166,39 @@ assert.equal(browser.status, 418)
 assert.match(browser.headers.get('content-type') ?? '', /text\/html/)
 assert.match(await browser.text(), /418 · Im a Teapot|418 · Request Failed|418/)
 
+// Responses from fetch() or a Durable Object stub have immutable headers.
+const forwardedApp = new Hono()
+forwardedApp.use('*', requestContext({ generateRequestId: () => 'request-3' }))
+forwardedApp.get('/forwarded', () => fetch('data:text/plain,from%20the%20room'))
+// Node cannot construct a 101 response, so give an immutable one that status and a socket.
+const socket = {}
+const upgrade = Object.defineProperties(Response.redirect('https://example.com/'), {
+  status: { value: 101 },
+  webSocket: { value: socket },
+})
+forwardedApp.get('/upgrade', () => upgrade)
+forwardedApp.get('/failed', () => {
+  throw new HttpException(409, 'Conflict')
+})
+setErrorRenderer(forwardedApp, () => Response.redirect('https://example.com/error', 303))
+registerExceptionHandler(forwardedApp)
+
+const forwarded = await forwardedApp.request('/forwarded')
+assert.equal(forwarded.status, 200)
+assert.equal(forwarded.headers.get('x-request-id'), 'request-3')
+assert.equal(forwarded.headers.get('x-content-type-options'), 'nosniff')
+assert.match(forwarded.headers.get('content-type') ?? '', /text\/plain/)
+assert.equal(await forwarded.text(), 'from the room')
+
+const upgraded = await forwardedApp.request('/upgrade') as Response & { webSocket?: unknown }
+assert.strictEqual(upgraded, upgrade, 'A WebSocket upgrade response must pass through untouched.')
+assert.strictEqual(upgraded.webSocket, socket)
+assert.equal(upgraded.headers.get('x-request-id'), null)
+
+const redirected = await forwardedApp.request('/failed')
+assert.equal(redirected.status, 303, 'An error renderer may return a response with immutable headers.')
+assert.equal(redirected.headers.get('location'), 'https://example.com/error')
+assert.equal(redirected.headers.get('x-request-id'), 'request-3')
+assert.equal(redirected.headers.get('cache-control'), 'no-store')
+
 console.log('[Honovel] Request context, logger and error renderer check passed.')
