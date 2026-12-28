@@ -18,7 +18,7 @@ The publishing account must be able to publish both `honovel` and `create-honove
 Once each package exists, configure its trusted publisher:
 
 - GitHub owner: `Honovel`
-- Repository: `framework`
+- Repository: `honovel-framework`
 - Workflow filename: `release.yml`
 - Allow direct publishing from the workflow.
 
@@ -64,10 +64,10 @@ As of 2026-11-08, Nuxt's Nitro build dependency still includes `deepmerge` 4.3.1
 
 ## Documentation deployment
 
-The public documentation is [honovel.github.io/framework](https://honovel.github.io/framework/). `.github/workflows/docs.yml` publishes it through GitHub Pages, independently of npm releases. Framework CI also verifies the Pages build.
+The public documentation is [honovel.github.io/honovel-framework](https://honovel.github.io/honovel-framework/). `.github/workflows/docs.yml` publishes it through GitHub Pages, independently of npm releases. Framework CI also verifies the Pages build.
 
 ```sh
-HONOVEL_DOCS_TARGET=github-pages HONOVEL_DOCS_BASE=/framework/ npm run docs:build
+HONOVEL_DOCS_TARGET=github-pages HONOVEL_DOCS_BASE=/honovel-framework/ npm run docs:build
 ```
 
 The generated `llms.txt`, `llms-full.txt` and raw Markdown links use the same mount point. Without these variables, the build keeps root-mounted URLs for local development. Optional manual Cloudflare documentation deployment remains available via `npm run docs:deploy`; it does not publish npm packages.

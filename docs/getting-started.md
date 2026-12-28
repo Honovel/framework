@@ -4,7 +4,7 @@ Honovel creates Cloudflare Workers applications with either a Nuxt 4 frontend or
 
 ## Requirements
 
-Use Node.js 22 or newer and npm 11.6 or newer for local tooling. The backend runs on Cloudflare Workers in both modes. The framework source is hosted at [Honovel/framework on GitHub](https://github.com/Honovel/framework); the quickstart uses the public initializer published to npmjs.
+Use Node.js 22 or newer and npm 11.6 or newer for local tooling. The backend runs on Cloudflare Workers in both modes. The framework source is hosted at [Honovel/honovel-framework on GitHub](https://github.com/Honovel/honovel-framework); the quickstart uses the public initializer published to npmjs.
 
 ## Package registry
 

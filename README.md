@@ -4,7 +4,7 @@
 
 Honovel is a TypeScript framework for building Hono applications with controllers, constructor dependency injection, validation and generated OpenAPI documentation. The backend runs on Cloudflare Workers. Choose a Nuxt frontend or a lean API-only project.
 
-[Documentation](https://honovel.github.io/framework) · [GitHub](https://github.com/Honovel/framework)
+[Documentation](https://honovel.github.io/honovel-framework) · [GitHub](https://github.com/Honovel/honovel-framework)
 
 ## Create a project
 
@@ -124,9 +124,9 @@ These check and build the backend plus Nuxt when selected. API-only projects onl
 
 ## Next steps
 
-- [Controllers and routing](https://honovel.github.io/framework/controllers.html)
-- [Dependency injection](https://honovel.github.io/framework/dependency-injection.html)
-- [Requests and validation](https://honovel.github.io/framework/requests.html)
-- [Custom error schemas](https://honovel.github.io/framework/exceptions.html#custom-error-schemas)
-- [Cache](https://honovel.github.io/framework/cache.html), [locks](https://honovel.github.io/framework/locks.html), [events and queues](https://honovel.github.io/framework/events-queues.html), [cron jobs](https://honovel.github.io/framework/cron.html)
-- [CLI commands](https://honovel.github.io/framework/cli.html)
+- [Controllers and routing](https://honovel.github.io/honovel-framework/controllers.html)
+- [Dependency injection](https://honovel.github.io/honovel-framework/dependency-injection.html)
+- [Requests and validation](https://honovel.github.io/honovel-framework/requests.html)
+- [Custom error schemas](https://honovel.github.io/honovel-framework/exceptions.html#custom-error-schemas)
+- [Cache](https://honovel.github.io/honovel-framework/cache.html), [locks](https://honovel.github.io/honovel-framework/locks.html), [events and queues](https://honovel.github.io/honovel-framework/events-queues.html), [cron jobs](https://honovel.github.io/honovel-framework/cron.html)
+- [CLI commands](https://honovel.github.io/honovel-framework/cli.html)

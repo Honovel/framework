@@ -30,7 +30,7 @@ try {
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'packages/create-honovel/package.json'), 'utf8')).version, initializerMetadata.version)
   for (const metadata of [coreMetadata, initializerMetadata]) {
     assert.equal(metadata.publishConfig.registry, registry)
-    assert.equal(metadata.repository.url, 'git+https://github.com/Honovel/framework.git')
+    assert.equal(metadata.repository.url, 'git+https://github.com/Honovel/honovel-framework.git')
   }
   assert.ok(coreMetadata.exports['./cloudflare'])
   assert.equal(coreMetadata.exports['./node'], undefined)
@@ -115,7 +115,7 @@ try {
   const workerMetadataPath = path.join(workerRoot, 'package.json')
   const workerMetadata = JSON.parse(fs.readFileSync(workerMetadataPath, 'utf8'))
   assert.equal(workerMetadata.dependencies['honovel'], records[0].version)
-  assert.match(fs.readFileSync(path.join(workerRoot, 'agents.md'), 'utf8'), /https:\/\/honovel\.github\.io\/framework\/llms\.txt/)
+  assert.match(fs.readFileSync(path.join(workerRoot, 'agents.md'), 'utf8'), /https:\/\/honovel\.github\.io\/honovel-framework\/llms\.txt/)
   assert.match(fs.readFileSync(path.join(workerRoot, '.env.example'), 'utf8'), /APP_DEBUG=false/)
   assert.match(fs.readFileSync(path.join(workerRoot, '.env'), 'utf8'), /APP_DEBUG=true/)
   assert.match(fs.readFileSync(path.join(workerRoot, 'src/env.ts'), 'utf8'), /APP_DEBUG\?: string/)

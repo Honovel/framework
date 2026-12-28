@@ -32,4 +32,4 @@ jobs:
         run: npm run docs:build
         env:
           HONOVEL_DOCS_TARGET: github-pages
-          HONOVEL_DOCS_BASE: /framework/
+          HONOVEL_DOCS_BASE: /honovel-framework/

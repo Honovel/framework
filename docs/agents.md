@@ -1,6 +1,6 @@
 # AI Agent Access
 
-Coding agents can consume Honovel's documentation directly while helping you build a Honovel application. Paths below are relative to the documentation base URL. For the GitHub Pages project site, that base is `https://honovel.github.io/framework/`, so the index is `https://honovel.github.io/framework/llms.txt`.
+Coding agents can consume Honovel's documentation directly while helping you build a Honovel application. Paths below are relative to the documentation base URL. For the GitHub Pages project site, that base is `https://honovel.github.io/honovel-framework/`, so the index is `https://honovel.github.io/honovel-framework/llms.txt`.
 
 ## Documentation index
 

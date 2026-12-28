@@ -2,7 +2,7 @@
 // the same mount point. Root deployments remain available for local/Cloudflare use.
 const configuredBase = process.env.HONOVEL_DOCS_BASE ?? '/'
 if (!/^\/[A-Za-z0-9_./-]*$/.test(configuredBase) || configuredBase.split('/').includes('..')) {
-  throw new Error('HONOVEL_DOCS_BASE must be an absolute site path such as /framework/.')
+  throw new Error('HONOVEL_DOCS_BASE must be an absolute site path such as /honovel-framework/.')
 }
 const trimmedBase = configuredBase.replace(/^\/+|\/+$/g, '')
 export const docsBase = trimmedBase ? `/${trimmedBase}/` : '/'

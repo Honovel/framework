@@ -20,4 +20,4 @@ With Nuxt, `npm run dev` starts the backend and frontend; open `http://localhost
 
 For API-only projects, `npm run dev` starts only Wrangler at `http://localhost:8788`. There is no `frontend/` directory, Nuxt/Vue/Tailwind dependency, frontend npm script or static assets configuration. Build, typecheck and deployment only process the backend.
 
-Releases publish `honovel` and `create-honovel` to the public npm registry, linked to [Honovel/framework](https://github.com/Honovel/framework). The framework includes its Cloudflare adapters under `honovel/cloudflare`.
+Releases publish `honovel` and `create-honovel` to the public npm registry, linked to [Honovel/honovel-framework](https://github.com/Honovel/honovel-framework). The framework includes its Cloudflare adapters under `honovel/cloudflare`.

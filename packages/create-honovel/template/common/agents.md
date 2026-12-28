@@ -25,9 +25,9 @@ The project `README.md` describes the selected Nuxt or API-only setup. The backe
 
 The hosted documentation is the source of truth for framework APIs and runtime behavior:
 
-- Index for agents: https://honovel.github.io/framework/llms.txt
-- Complete agent documentation: https://honovel.github.io/framework/llms-full.txt
-- Human-readable documentation: https://honovel.github.io/framework
-- Individual Markdown topics: https://honovel.github.io/framework/raw/<topic>.md
+- Index for agents: https://honovel.github.io/honovel-framework/llms.txt
+- Complete agent documentation: https://honovel.github.io/honovel-framework/llms-full.txt
+- Human-readable documentation: https://honovel.github.io/honovel-framework
+- Individual Markdown topics: https://honovel.github.io/honovel-framework/raw/<topic>.md
 
 When working on Honovel-specific code, consult `/llms.txt` first and load the relevant topic from `/raw/` before implementing framework APIs. Use `/llms-full.txt` when the task spans several parts of the framework or when the topic is unclear. This prevents assuming undocumented APIs from other frameworks or plain Hono.

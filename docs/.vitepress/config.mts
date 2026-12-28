@@ -8,7 +8,7 @@ export default defineConfig({
   cleanUrls: !githubPages,
   lastUpdated: true,
   sitemap: {
-    hostname: 'https://honovel.github.io/framework/',
+    hostname: 'https://honovel.github.io/honovel-framework/',
   },
   srcExclude: ['publishing.md', 'public/**/*.md'],
   head: [

@@ -22,4 +22,4 @@ The package provides `honovel compile`, `honovel build`, `honovel typecheck`, da
 
 TypeScript sources are included as type/AST inputs because the compiler reads class and decorator declarations. Runtime imports resolve to compiled ESM; the runtime entry points do not load TypeScript or compiler tooling. No application credentials or migrations are included.
 
-Documentation: [honovel.github.io/framework](https://honovel.github.io/framework/). Source: [Honovel/framework](https://github.com/Honovel/framework). Packages are published to npm only.
+Documentation: [honovel.github.io/honovel-framework](https://honovel.github.io/honovel-framework/). Source: [Honovel/honovel-framework](https://github.com/Honovel/honovel-framework). Packages are published to npm only.

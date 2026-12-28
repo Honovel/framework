@@ -43,4 +43,4 @@ npm run deploy
 
 Edit `wrangler.jsonc`; `.honovel.wrangler.jsonc` and `.honovel/` are generated files. Keep secrets in local environment files or Wrangler secrets. The generated local `.env` enables `APP_DEBUG=true`; disable debug details in production.
 
-Framework documentation: https://honovel.github.io/framework
+Framework documentation: https://honovel.github.io/honovel-framework

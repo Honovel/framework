@@ -37,7 +37,7 @@ Start a new application with:
 npm create honovel@latest my-app
 ```
 
-The installer creates a Cloudflare Workers backend and lets you choose a Nuxt frontend or API-only setup. It uses `create-honovel` from the public npm registry. The source repository is [Honovel/framework on GitHub](https://github.com/Honovel/framework); you do not need to clone it. See [Getting Started](/getting-started) for setup and requirements.
+The installer creates a Cloudflare Workers backend and lets you choose a Nuxt frontend or API-only setup. It uses `create-honovel` from the public npm registry. The source repository is [Honovel/honovel-framework on GitHub](https://github.com/Honovel/honovel-framework); you do not need to clone it. See [Getting Started](/getting-started) for setup and requirements.
 
 With Nuxt:
 
